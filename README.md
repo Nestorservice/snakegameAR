@@ -1,20 +1,17 @@
-# Web AR Boilerplate
+# WebXR — placement d’un modèle 3D
 
-This is the project repository for the Medium post "Develop your first Web AR app using WebXR and three.js".
+Prototype de réalité augmentée dans le navigateur. Malgré le nom du dépôt, la scène actuelle affiche une voiture 3D : le modèle suit le point détecté dans la scène, puis se fixe lorsqu’il est sélectionné. Ce dépôt ne présente pas un jeu Snake jouable.
 
-The `master` branch contains the project starter code, which is intended for use together with the written guide in the post.
+## Code et ressources
 
-The `production` branch contains the full completed project code, with some added comments to explain key points.
+- `src/index.ts` initialise Three.js et vérifie la prise en charge d’une session WebXR immersive.
+- `src/scene.ts` gère la scène, la détection d’une surface et le placement du modèle.
+- `assets/models/sports_car.glb` est le modèle chargé par la scène.
 
-## Running the app
+## Développement
 
-To get up and running, clone the repo and run the following commands to install dependencies and start the app using [localtunnel](https://github.com/localtunnel/localtunnel).
+`npm ci` installe les dépendances, `npm start` lance Webpack en développement et `npm run build` compile le projet. Pour essayer la réalité augmentée, il faut un appareil et un navigateur compatibles WebXR, ainsi qu’un contexte sécurisé selon le navigateur. Le placement sur appareil n’a pas été validé ici.
 
-    npm install
-    npm run start:live
+## Crédits
 
-This will install the app dependencies, start an instance of webpack-dev-server and expose the local web server to the internet using. The localtunnel URL will be printed to your terminal.
-
-## A note on debugging
-
- For development and debugging, attach the device to your machine using a cable and access the url `chrome://inspect/#devices` in your desktop version of Chrome. Allow debug access when prompted on your device. You should then be able to see your device appear in the inspection window you opened earlier, where you can use the `inspect` functionality to get access to the running app instance for debugging.
+Adaptation de [Web AR Boilerplate](https://github.com/codemaker2015/web-ar-boilerplate) de Vishnu Sivan, accompagné de son guide « Develop your first Web AR app using WebXR and three.js ». Les métadonnées de licence du projet d’origine sont indiquées dans `package.json`.
